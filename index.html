@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rawen, my love</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="background-img"></div>
+    <div class="floating-dust" id="floatingDust"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Audio element for background music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="rawen.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="card" id="mainCard">
+            <!-- Front of the card -->
+            <div class="card-face card-front" id="cardFront">
+                <div class="front-content">
+                    <h1 class="glow-text">Rawen</h1>
+                    <div class="divider"></div>
+                    <p class="subtitle">A moment just for you...</p>
+
+                    <!-- Pulsing play icon to encourage clicking -->
+                    <button id="revealBtn" class="btn premium-btn">
+                        <span class="btn-text">Ouvrir</span>
+                        <div class="pulse-ring"></div>
+                    </button>
+                    <p class="audio-hint">Turn on your sound 🎵</p>
+                </div>
+            </div>
+
+            <!-- Back of the card (Love Letter) -->
+            <div class="card-face card-back" id="cardBack">
+                <button id="closeBtn" class="close-btn">&times;</button>
+
+                <div class="profile-section">
+                    <div class="img-wrapper">
+                        <img src="rawen.jpg" alt="Rawen & Moi" class="couple-img" id="coupleImg"
+                            onerror="this.style.display='none'; document.getElementById('imgPlaceholder').style.display='flex'">
+                        <div class="img-placeholder" id="imgPlaceholder" style="display:none">
+                            <span>Image<br>rawen.jpg</span>
+                        </div>
+                        <div class="ring-decoration"></div>
+                    </div>
+                </div>
+
+                <div class="love-message-container" id="scrollContainer">
+                    <div class="love-message">
+                        <p class="greeting reveal-text">Rawen…</p>
+
+                        <p class="reveal-text delay-1">
+                            Chaque jour je remercie Dieu de t’avoir mise sur mon chemin. Depuis que tu es entrée dans ma
+                            vie, tout a changé.
+                            Mon cœur a trouvé une paix qu’il ne connaissait pas avant. Ta présence rend mes journées
+                            plus belles
+                            et ma vie plus pleine de sens.
+                        </p>
+
+                        <p class="reveal-text delay-2">
+                            Ton sourire illumine mes moments les plus sombres, et ton regard me rappelle chaque jour
+                            combien j’ai de la chance de t’avoir. Rawen, tu es bien plus qu’une femme magnifique,
+                            tu es une âme rare, une douceur que la vie m’a offerte.
+                        </p>
+
+                        <p class="reveal-text delay-3">
+                            Je veux aussi te demander pardon pour chaque erreur, chaque moment où j’ai pu te blesser
+                            depuis que je te connais. Si j’ai fait quelque chose de mal, sache que je le regrette
+                            sincèrement. Mon cœur n’a jamais voulu autre chose que ton bonheur.
+                        </p>
+
+                        <p class="reveal-text delay-4">
+                            Aujourd’hui je veux te promettre quelque chose : rester à tes côtés, construire
+                            des souvenirs avec toi, et faire de mon mieux pour que notre histoire soit remplie
+                            d’amour, de respect et de bonheur.
+                        </p>
+
+                        <div class="highlight-wrapper reveal-text delay-5">
+                            <p class="highlight-text">
+                                Parce que mon cœur a choisi <strong>Rawen</strong>. ❤️
+                                Bonne Journée de la Femme à la femme la plus belle et la plus précieuse dans cette vie.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl" style="display: none;">
+        <svg id="musicIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

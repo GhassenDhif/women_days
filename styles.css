@@ -1,0 +1,498 @@
+:root {
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --dark-bg: #0a0e17;
+    --text-main: #f8f9fa;
+    --text-muted: #b0bac5;
+    --glass-bg: rgba(10, 14, 23, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+}
+
+/* Background Effects */
+.background-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('bg.png');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
+    /* Slight scale for breathing animation */
+    animation: backgroundBreathe 20s ease-in-out infinite alternate;
+    z-index: -3;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+    z-index: -2;
+}
+
+@keyframes backgroundBreathe {
+    0% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1.12);
+    }
+}
+
+/* Ambient Dust */
+.floating-dust {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.dust-particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0;
+    animation: drift linear infinite;
+}
+
+@keyframes drift {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: Math.random() * 0.5 + 0.2;
+    }
+
+    80% {
+        opacity: Math.random() * 0.3;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(50px);
+        opacity: 0;
+    }
+}
+
+/* Card Container */
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1500px;
+    z-index: 10;
+}
+
+.card {
+    width: 90vw;
+    max-width: 550px;
+    height: 85vh;
+    max-height: 850px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card.is-open {
+    transform: rotateY(180deg) scale(1.02);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+
+    /* Premium Glassmorphism */
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Front Face */
+.card-front {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.front-content {
+    animation: fadeIn 2s ease-out;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.glow-text {
+    background: linear-gradient(to right, #fff, var(--gold-light), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 30px auto;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 60px;
+}
+
+/* Premium Button */
+.btn.premium-btn {
+    position: relative;
+    padding: 15px 45px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+.btn.premium-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+    z-index: -1;
+}
+
+.btn.premium-btn:hover {
+    color: var(--dark-bg);
+}
+
+.btn.premium-btn:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.audio-hint {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+    animation: pulse 2s infinite;
+}
+
+/* Back Face (Letter) */
+.card-back {
+    transform: rotateY(180deg);
+    align-items: center;
+    background: linear-gradient(145deg, rgba(20, 25, 35, 0.8) 0%, rgba(10, 14, 23, 0.95) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    z-index: 20;
+}
+
+.close-btn:hover {
+    color: var(--gold);
+}
+
+/* Image Profile Section */
+.profile-section {
+    margin-top: 10px;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s;
+    /* Delayed appearance */
+}
+
+.card.is-open .profile-section {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.img-wrapper {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ring-decoration {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-top-color: var(--gold);
+    animation: spin 15s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.couple-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.img-placeholder {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed var(--gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    z-index: 2;
+}
+
+/* Typography for letter */
+.love-message-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    width: 100%;
+    padding: 0 20px;
+    /* Soft gradient fade at top and bottom */
+    mask-image: linear-gradient(to bottom, transparent, black 5%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 5%, black 85%, transparent);
+}
+
+/* Custom Scrollbar */
+.love-message-container::-webkit-scrollbar {
+    width: 3px;
+}
+
+.love-message-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.love-message-container::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+}
+
+.love-message {
+    padding-top: 10px;
+    padding-bottom: 50px;
+}
+
+.love-message p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: var(--text-main);
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.greeting {
+    font-size: 2rem !important;
+    color: var(--gold-light) !important;
+    text-align: center !important;
+    margin-bottom: 30px !important;
+}
+
+.highlight-wrapper {
+    margin-top: 40px;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+}
+
+.highlight-text {
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 1.2rem !important;
+    font-weight: 300;
+    color: var(--gold-light) !important;
+    text-align: center !important;
+    margin-bottom: 0 !important;
+    line-height: 1.6 !important;
+}
+
+.highlight-text strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+/* Sequencing Text Reveal Animations */
+.reveal-text {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card.is-open .reveal-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card.is-open .delay-1 {
+    transition-delay: 1.2s;
+}
+
+.card.is-open .delay-2 {
+    transition-delay: 2.5s;
+}
+
+/* Longer delays tailored to reading speed */
+.card.is-open .delay-3 {
+    transition-delay: 4.0s;
+}
+
+.card.is-open .delay-4 {
+    transition-delay: 5.5s;
+}
+
+.card.is-open .delay-5 {
+    transition-delay: 7.0s;
+}
+
+/* Music Controls */
+.music-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(10, 14, 23, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--gold-light);
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.music-control:hover {
+    background: rgba(212, 175, 55, 0.1);
+    transform: scale(1.1);
+}
+
+.music-control.muted {
+    color: var(--text-muted);
+}
+
+/* Particle styles for JS */
+.particle-feather {
+    position: absolute;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffffff" opacity="0.6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>') no-repeat center center;
+    /* Soft white blur block instead of SVG for performance/aesthetics */
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.4;
+    }
+}
